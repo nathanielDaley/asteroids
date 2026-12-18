@@ -1,6 +1,7 @@
 import pygame
 from logger import log_state
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT, BACKGROUND_COLOR, PLAYER_RADIUS
+from player import Player
 
 def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
@@ -13,14 +14,19 @@ def main():
     dt = 0.0
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
+    player1 = Player(SCREEN_WIDTH /2, SCREEN_HEIGHT/2)
+
     while True:
         log_state()
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
+            
+        player1.update(dt)
 
         screen.fill(BACKGROUND_COLOR)
+        player1.draw(screen)
 
         pygame.display.flip()
 
