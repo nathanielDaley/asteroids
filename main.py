@@ -41,11 +41,21 @@ def main():
             
         updatable.update(dt)
 
-        for sprite in asteroids:
-            if sprite.collides_with(player1):
+        #check for player collision with asteroids
+        for asteroid in asteroids:
+            if asteroid.collides_with(player1):
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+
+        #check for bullet collision with asteroids
+        for asteroid in asteroids:
+            for shot in shots:
+                if asteroid.collides_with(shot):
+                    log_event("asteroid_shot")
+                    asteroid.kill()
+                    shot.kill()
+
 
         screen.fill(BACKGROUND_COLOR)
 
