@@ -14,6 +14,11 @@ def main():
     dt = 0.0
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
+    updateable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+
+    Player.containers = (updateable, drawable)
+
     player1 = Player(SCREEN_WIDTH /2, SCREEN_HEIGHT/2)
 
     while True:
@@ -23,10 +28,12 @@ def main():
             if event.type == pygame.QUIT:
                 return
             
-        player1.update(dt)
+        updateable.update(dt)
 
         screen.fill(BACKGROUND_COLOR)
-        player1.draw(screen)
+
+        for todraw in drawable:
+            todraw.draw(screen)
 
         pygame.display.flip()
 
